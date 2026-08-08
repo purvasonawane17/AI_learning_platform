@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Certificates | AI Learning Platform</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #4f46e5;
+        }
+
+        .profile {
+            background: #eef2ff;
+            padding: 9px 15px;
+            border-radius: 20px;
+            color: #4f46e5;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            margin-bottom: 10px;
+        }
+
+        .certificate-card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        .certificate-body {
+            text-align: center;
+            padding: 35px;
+            border: 2px dashed #c7d2fe;
+            border-radius: 15px;
+            background: #fafaff;
+        }
+
+        .certificate-icon {
+            font-size: 55px;
+        }
+
+        .certificate-body h1 {
+            color: #3730a3;
+            margin: 15px 0;
+        }
+
+        .certificate-body h2 {
+            color: #4f46e5;
+            margin: 12px 0;
+        }
+
+        .details {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .detail-box {
+            background: #f3f4f6;
+            padding: 15px 25px;
+            border-radius: 10px;
+        }
+
+        .detail-box strong {
+            display: block;
+            color: #4f46e5;
+            margin-bottom: 5px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 50px;
+        }
+
+        .empty h2 {
+            color: #4f46e5;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            🎓 <span>AI Learning</span> Certificates
+        </div>
+
+        <div class="profile">
+            👤 Learner
+        </div>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="welcome">
+
+            <h1>Your Certificates 🎓</h1>
+
+            <p>
+                Congratulations on your learning achievements!
+            </p>
+
+        </div>
+
+
+        {% for certificate in certificates %}
+
+        <div class="certificate-card">
+
+            <div class="certificate-body">
+
+                <div class="certificate-icon">
+                    🏆
+                </div>
+
+                <h2>
+                    Certificate of Completion
+                </h2>
+
+                <p>
+                    This certificate is proudly presented to
+                </p>
+
+                <h1>
+                    {{ certificate.learner_name }}
+                </h1>
+
+                <p>
+                    for successfully completing
+                </p>
+
+                <h2>
+                    {{ certificate.course_name }}
+                </h2>
+
+                <div class="details">
+
+                    <div class="detail-box">
+                        <strong>Certificate ID</strong>
+                        {{ certificate.certificate_id }}
+                    </div>
+
+                    <div class="detail-box">
+                        <strong>Issue Date</strong>
+                        {{ certificate.issue_date }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="certificate-card">
+
+            <div class="empty">
+
+                <h2>🎓 No Certificates Yet</h2>
+
+                <p>
+                    Complete a course to earn your first certificate!
+                    Keep learning and never give up. 🚀
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+
+</html>
