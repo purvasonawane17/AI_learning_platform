@@ -1,0 +1,569 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Community | AI Learning Platform</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #4f46e5;
+        }
+
+        .profile {
+            background: #eef2ff;
+            padding: 9px 15px;
+            border-radius: 20px;
+            color: #4f46e5;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            opacity: 0.9;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h2 {
+            margin-bottom: 18px;
+        }
+
+        .post {
+            border-top: 1px solid #eee;
+            padding: 18px 0;
+        }
+
+        .post:first-of-type {
+            border-top: none;
+        }
+
+        .user {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .post p {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .actions {
+            margin-top: 12px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .actions form {
+            display: inline;
+        }
+
+        .actions button {
+            border: none;
+            background: #f3f4f6;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .actions button:hover {
+            background: #e0e7ff;
+        }
+
+        .members {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .topic {
+            background: #f3f4f6;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .create-btn {
+            width: 100%;
+            border: none;
+            background: #4f46e5;
+            color: white;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .create-btn:hover {
+            background: #3730a3;
+        }
+
+        .post-form {
+            margin-bottom: 25px;
+        }
+
+        .post-form input,
+        .post-form textarea,
+        .comment-form input,
+        .comment-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .post-form textarea,
+        .comment-form textarea {
+            resize: vertical;
+        }
+
+        .post-form input:focus,
+        .post-form textarea:focus,
+        .comment-form input:focus,
+        .comment-form textarea:focus {
+            border-color: #4f46e5;
+        }
+
+        .comment-form {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9ff;
+            border-radius: 12px;
+        }
+
+        .comment-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .comment {
+            margin-top: 10px;
+            padding: 10px 12px;
+            background: #f3f4f6;
+            border-radius: 10px;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .comment-text {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .comment-submit {
+            border: none;
+            background: #4f46e5;
+            color: white;
+            padding: 9px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .comment-submit:hover {
+            background: #3730a3;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        @media (max-width: 800px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <div class="navbar">
+
+        <div class="logo">
+            🤖 <span>AI Learning</span> Community
+        </div>
+
+        <div class="profile">
+            👤 Learner
+        </div>
+
+    </div>
+
+
+    <div class="container">
+
+        <!-- Welcome Section -->
+        <div class="welcome">
+
+            <h1>
+                Welcome to Community 👋
+            </h1>
+
+            <p>
+                Connect with learners, share knowledge,
+                ask questions and grow together.
+            </p>
+
+        </div>
+
+
+        <div class="layout">
+
+            <!-- Main Feed -->
+            <div>
+
+                <div class="card">
+
+                    <h2>
+                        Community Feed
+                    </h2>
+
+
+                    <!-- Create Post -->
+
+                    <div class="post-form">
+
+                        <form method="POST">
+
+                            {% csrf_token %}
+
+                            <input
+                                type="text"
+                                name="author"
+                                placeholder="Your name"
+                                required
+                            >
+
+                            <textarea
+                                name="content"
+                                placeholder="Share something with the community..."
+                                rows="4"
+                                required
+                            ></textarea>
+
+                            <button
+                                type="submit"
+                                class="create-btn"
+                            >
+                                + Create a New Post
+                            </button>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- Community Posts -->
+
+                    {% for post in posts %}
+
+                    <div class="post">
+
+                        <div class="user">
+                            👤 {{ post.author }}
+                        </div>
+
+                        <p>
+                            {{ post.content }}
+                        </p>
+
+
+                        <!-- Actions -->
+
+                        <div class="actions">
+
+                            <!-- Like -->
+
+                            <form method="POST">
+
+                                {% csrf_token %}
+
+                                <input
+                                    type="hidden"
+                                    name="action"
+                                    value="like"
+                                >
+
+                                <input
+                                    type="hidden"
+                                    name="post_id"
+                                    value="{{ post.id }}"
+                                >
+
+                                <button type="submit">
+                                    ❤️ {{ post.likes }} Like
+                                </button>
+
+                            </form>
+
+
+                            <!-- Comment -->
+
+                            <button
+                                type="button"
+                                onclick="toggleComment('comment-{{ post.id }}')"
+                            >
+                                💬 Comment
+                            </button>
+
+                        </div>
+
+
+                        <!-- Comment Form -->
+
+                        <div
+                            id="comment-{{ post.id }}"
+                            class="comment-form"
+                            style="display: none;"
+                        >
+
+                            <div class="comment-title">
+                                💬 Add a Comment
+                            </div>
+
+                            <form method="POST">
+
+                                {% csrf_token %}
+
+                                <input
+                                    type="hidden"
+                                    name="action"
+                                    value="comment"
+                                >
+
+                                <input
+                                    type="hidden"
+                                    name="post_id"
+                                    value="{{ post.id }}"
+                                >
+
+                                <input
+                                    type="text"
+                                    name="comment_author"
+                                    placeholder="Your name"
+                                    required
+                                >
+
+                                <textarea
+                                    name="comment_content"
+                                    placeholder="Write your comment..."
+                                    rows="3"
+                                    required
+                                ></textarea>
+
+                                <button
+                                    type="submit"
+                                    class="comment-submit"
+                                >
+                                    Post Comment
+                                </button>
+
+                            </form>
+
+                        </div>
+
+
+                        <!-- Existing Comments -->
+
+                        {% for comment in post.comments.all %}
+
+                        <div class="comment">
+
+                            <div class="comment-author">
+                                👤 {{ comment.author }}
+                            </div>
+
+                            <div class="comment-text">
+                                {{ comment.content }}
+                            </div>
+
+                        </div>
+
+                        {% empty %}
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% empty %}
+
+                    <div class="empty-message">
+
+                        <p>
+                            No posts yet.
+                            Be the first to share something! 🚀
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- Right Sidebar -->
+
+            <div>
+
+
+                <!-- Active Learners -->
+
+                <div class="card">
+
+                    <h2>
+                        👥 Active Learners
+                    </h2>
+
+                    <div class="members">
+                        <span>🟢 Ananya</span>
+                        <span>Online</span>
+                    </div>
+
+                    <div class="members">
+                        <span>🟢 Rahul</span>
+                        <span>Online</span>
+                    </div>
+
+                    <div class="members">
+                        <span>🟢 Priya</span>
+                        <span>Online</span>
+                    </div>
+
+                    <div class="members">
+                        <span>🟢 Arjun</span>
+                        <span>Online</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Popular Topics -->
+
+                <div class="card">
+
+                    <h2>
+                        🔥 Popular Topics
+                    </h2>
+
+                    <div class="topic">
+                        Python
+                    </div>
+
+                    <div class="topic">
+                        Django
+                    </div>
+
+                    <div class="topic">
+                        Artificial Intelligence
+                    </div>
+
+                    <div class="topic">
+                        Machine Learning
+                    </div>
+
+                    <div class="topic">
+                        Web Development
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Comment Toggle Script -->
+
+    <script>
+
+        function toggleComment(commentId) {
+
+            const commentBox = document.getElementById(commentId);
+
+            if (commentBox.style.display === "none") {
+                commentBox.style.display = "block";
+            } else {
+                commentBox.style.display = "none";
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+```
