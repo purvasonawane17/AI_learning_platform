@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Courses - AI Learn</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            height: 70px;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+            font-size: 15px;
+        }
+
+        .dashboard-btn {
+            background-color: #4f46e5;
+            color: white !important;
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 1150px;
+            max-width: 92%;
+            margin: 45px auto;
+        }
+
+        .page-header {
+            margin-bottom: 35px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #1f2937;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            font-size: 16px;
+        }
+
+        /* COURSE GRID */
+
+        .courses {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        /* COURSE CARD */
+
+        .course-card {
+            background-color: white;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            transition: 0.2s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.10);
+        }
+
+        .course-card h2 {
+            color: #4f46e5;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #6b7280;
+            line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .course-info {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        /* PROGRESS */
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .progress-box {
+            width: 100%;
+            height: 10px;
+            background-color: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: #4f46e5;
+            border-radius: 10px;
+        }
+
+        /* BUTTONS */
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            background-color: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .btn:hover {
+            background-color: #4338ca;
+        }
+
+        .secondary {
+            background-color: #374151;
+        }
+
+        .secondary:hover {
+            background-color: #1f2937;
+        }
+
+        .light-btn {
+            background-color: #eef2ff;
+            color: #4f46e5;
+        }
+
+        .light-btn:hover {
+            background-color: #e0e7ff;
+        }
+
+        /* EXPLORE BUTTON */
+
+        .explore-section {
+            margin-top: 40px;
+        }
+
+        .explore {
+            display: inline-block;
+            padding: 13px 22px;
+            background-color: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .explore:hover {
+            background-color: #4338ca;
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            background-color: white;
+            padding: 55px 30px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .empty h2 {
+            margin-bottom: 12px;
+        }
+
+        .empty p {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+
+            .courses {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            nav {
+                padding: 0 25px;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .courses {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        AI Learn
+    </div>
+
+    <div class="nav-links">
+
+        <a href="{% url 'dashboard' %}">
+            Dashboard
+        </a>
+
+        <a href="{% url 'course_list' %}">
+            Explore Courses
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <h1>
+            🎓 My Courses
+        </h1>
+
+        <p class="subtitle">
+            Continue your personalized learning journey and track your progress.
+        </p>
+
+    </div>
+
+
+    <!-- COURSES -->
+
+    <div class="courses">
+
+
+        {% for enrollment in enrollments %}
+
+
+        <div class="course-card">
+
+
+            <!-- COURSE TITLE -->
+
+            <h2>
+                {{ enrollment.course.title }}
+            </h2>
+
+
+            <!-- DESCRIPTION -->
+
+            <p class="description">
+                {{ enrollment.course.description }}
+            </p>
+
+
+            <!-- COURSE INFORMATION -->
+
+            <p class="course-info">
+                <strong>Level:</strong>
+                {{ enrollment.course.level }}
+            </p>
+
+            <p class="course-info">
+                <strong>Duration:</strong>
+                {{ enrollment.course.duration }} hours
+            </p>
+
+
+            <!-- PROGRESS -->
+
+            <div class="progress-label">
+
+                <span>
+                    Learning Progress
+                </span>
+
+                <strong>
+                    {{ enrollment.progress }}%
+                </strong>
+
+            </div>
+
+
+            <div class="progress-box">
+
+                <div
+                    class="progress"
+                    style="width: {{ enrollment.progress }}%;"
+                >
+                </div>
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="button-group">
+
+
+                {% if enrollment.progress == 0 %}
+
+                    <a
+                        href="{% url 'learning_home' enrollment.course.id %}"
+                        class="btn"
+                    >
+                        ▶ Start Learning
+                    </a>
+
+                {% else %}
+
+                    <a
+                        href="{% url 'learning_home' enrollment.course.id %}"
+                        class="btn"
+                    >
+                        ▶ Continue Learning
+                    </a>
+
+                {% endif %}
+
+
+                <a
+                    href="{% url 'course_detail' enrollment.course.id %}"
+                    class="btn light-btn"
+                >
+                    View Course
+                </a>
+
+
+                <a
+                    href="{% url 'quiz' enrollment.course.id %}"
+                    class="btn"
+                >
+                    📝 Quiz
+                </a>
+
+
+                <a
+                    href="{% url 'performance' enrollment.course.id %}"
+                    class="btn secondary"
+                >
+                    📊 Performance
+                </a>
+
+                <a
+                    href="{% url 'recommendations' enrollment.course.id %}"
+                    class="btn"
+               >
+                    🤖 AI Recommendations
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+        {% empty %}
+
+
+        <!-- NO COURSE -->
+
+        <div class="empty">
+
+            <h2>
+                You are not enrolled in any course yet.
+            </h2>
+
+            <p>
+                Explore available courses and start your learning journey.
+            </p>
+
+            <a
+                href="{% url 'course_list' %}"
+                class="explore"
+            >
+                📚 Explore Courses
+            </a>
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+    <!-- EXPLORE MORE -->
+
+    {% if enrollments %}
+
+    <div class="explore-section">
+
+        <a
+            href="{% url 'course_list' %}"
+            class="explore"
+        >
+            + Explore More Courses
+        </a>
+
+    </div>
+
+    {% endif %}
+
+
+</div>
+
+
+</body>
+
+</html>

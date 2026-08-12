@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Enrollment - AI Learn</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .box {
+            background: white;
+            width: 500px;
+            max-width: 90%;
+            margin: auto;
+            padding: 45px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #4f46e5;
+        }
+
+        p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 10px 5px;
+            padding: 12px 20px;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .secondary {
+            background: #374151;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="box">
+
+
+    {% if created %}
+
+        <h1>
+            🎉 Enrollment Successful!
+        </h1>
+
+        <p>
+            You have successfully enrolled in
+            <strong>{{ course.title }}</strong>.
+        </p>
+
+    {% else %}
+
+        <h1>
+            ✅ Already Enrolled
+        </h1>
+
+        <p>
+            You are already enrolled in
+            <strong>{{ course.title }}</strong>.
+        </p>
+
+    {% endif %}
+
+
+    <a
+        href="{% url 'my_courses' %}"
+        class="btn"
+    >
+        🎓 Go to My Courses
+    </a>
+
+
+    <a
+        href="{% url 'course_list' %}"
+        class="btn secondary"
+    >
+        📚 Explore More Courses
+    </a>
+
+
+</div>
+
+
+</body>
+
+</html>

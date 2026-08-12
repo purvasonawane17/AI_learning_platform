@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Learn | Community</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .navbar {
+            background: white;
+            height: 70px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo {
+            color: #4f46e5;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #6b7280;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .discussion {
+            margin-top: 25px;
+        }
+
+        .discussion h2 {
+            margin-bottom: 15px;
+        }
+
+        .post {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .post h3 {
+            margin-bottom: 8px;
+        }
+
+        .post p {
+            color: #6b7280;
+        }
+
+        @media (max-width: 800px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="{% url 'dashboard' %}" class="logo">
+            🤖 AI Learn
+        </a>
+
+        <a href="{% url 'dashboard' %}" class="back">
+            ← Dashboard
+        </a>
+
+    </nav>
+
+
+    <div class="container">
+
+        <div class="header">
+
+            <h1>👥 Learning Community</h1>
+
+            <p>
+                Connect with learners, discuss topics and
+                share your learning experience.
+            </p>
+
+        </div>
+
+
+        <div class="grid">
+
+            <div class="card">
+
+                <div class="icon">💬</div>
+
+                <h2>Discussion Forum</h2>
+
+                <p>
+                    Ask questions and discuss programming
+                    and learning topics with other students.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="icon">🤝</div>
+
+                <h2>Connect With Learners</h2>
+
+                <p>
+                    Share knowledge and learn from other
+                    students in the community.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="icon">💡</div>
+
+                <h2>Share Ideas</h2>
+
+                <p>
+                    Share useful resources, study tips and
+                    project ideas with the community.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="discussion">
+
+            <h2>🔥 Popular Discussions</h2>
+
+            <div class="post">
+
+                <h3>How to improve Python programming?</h3>
+
+                <p>
+                    Students can discuss Python concepts,
+                    projects and learning resources here.
+                </p>
+
+            </div>
+
+            <div class="post">
+
+                <h3>Best way to prepare for coding interviews?</h3>
+
+                <p>
+                    Share your preparation strategies and
+                    helpful learning resources.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

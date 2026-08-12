@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Learn | Resume Builder</title>
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #f5f7fb;
+        color: #1f2937;
+    }
+
+    .navbar {
+        height: 70px;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 7%;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .logo {
+        color: #4f46e5;
+        text-decoration: none;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .back {
+        color: #4f46e5;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 1100px;
+        margin: 40px auto;
+    }
+
+    .header {
+        margin-bottom: 30px;
+    }
+
+    .header h1 {
+        font-size: 32px;
+        margin-bottom: 8px;
+    }
+
+    .header p {
+        color: #6b7280;
+    }
+
+    .form-card {
+        background: white;
+        padding: 30px;
+        border-radius: 16px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .form-card h2 {
+        margin-bottom: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 7px;
+        font-weight: bold;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    button {
+        background: #4f46e5;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #4338ca;
+    }
+
+    .info {
+        margin-top: 25px;
+        background: #eef2ff;
+        padding: 20px;
+        border-radius: 12px;
+        color: #3730a3;
+        line-height: 1.6;
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<nav class="navbar">
+
+    <a href="{% url 'dashboard' %}" class="logo">
+        🤖 AI Learn
+    </a>
+
+    <a href="{% url 'dashboard' %}" class="back">
+        ← Dashboard
+    </a>
+
+</nav>
+
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>📄 Resume Builder</h1>
+
+        <p>
+            Create your professional resume using your
+            skills, education and achievements.
+        </p>
+
+    </div>
+
+
+    <div class="form-card">
+
+        <h2>Enter Your Details</h2>
+
+        <form<form method="POST">
+            {% csrf_token %}>
+
+            <div class="form-group">
+
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    placeholder="Enter your full name"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    placeholder="Enter your email"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Phone Number</label>
+
+                <input
+                    type="text"
+                    placeholder="Enter your phone number"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Education</label>
+
+                <textarea
+                    placeholder="Enter your educational details"
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Skills</label>
+
+                <textarea
+                    placeholder="Python, Java, Django, HTML, CSS..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Projects</label>
+
+                <textarea
+                    placeholder="Enter your project details"
+                ></textarea>
+
+            </div>
+
+
+            <button type="button">
+                Generate Resume
+            </button>
+
+        </form>
+
+
+        <div class="info">
+
+            💡 Your resume can include your education,
+            technical skills, projects, achievements and
+            learning progress from the AI Learning Platform.
+
+        </div>
+
+    </div>
+
+</div>
+```
+
+</body>
+
+</html>

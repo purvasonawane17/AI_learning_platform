@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ topic.title }} - AI Learn</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            height: 72px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #4f46e5;
+        }
+
+        /* ================= MAIN ================= */
+
+        .container {
+            width: 900px;
+            max-width: 92%;
+            margin: 45px auto;
+        }
+
+        /* ================= BREADCRUMB ================= */
+
+        .breadcrumb {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb span {
+            color: #4f46e5;
+            font-weight: 600;
+        }
+
+        /* ================= TOPIC HEADER ================= */
+
+        .topic-header {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            margin-bottom: 25px;
+        }
+
+        .topic-badge {
+            display: inline-block;
+            padding: 7px 13px;
+            background: #eef2ff;
+            color: #4f46e5;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .topic-header h1 {
+            margin: 0 0 15px;
+            font-size: 32px;
+            color: #111827;
+        }
+
+        .topic-description {
+            color: #6b7280;
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* ================= CONTENT ================= */
+
+        .content-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            margin-bottom: 25px;
+        }
+
+        .content-card h2 {
+            margin-top: 0;
+            color: #4f46e5;
+            font-size: 22px;
+        }
+
+        .content {
+            color: #4b5563;
+            font-size: 16px;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        /* ================= COURSE INFO ================= */
+
+        .course-info {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .info-box {
+            background: #f5f7fb;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .info-box strong {
+            color: #374151;
+        }
+
+        /* ================= COMPLETE SECTION ================= */
+
+        .complete-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .complete-card h2 {
+            margin-top: 0;
+            color: #111827;
+        }
+
+        .complete-card p {
+            color: #6b7280;
+            margin-bottom: 22px;
+        }
+
+        .complete-btn {
+            border: none;
+            padding: 14px 28px;
+            background: #4f46e5;
+            color: white;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .complete-btn:hover {
+            background: #4338ca;
+        }
+
+        .completed-message {
+            display: inline-block;
+            padding: 14px 25px;
+            background: #ecfdf5;
+            color: #047857;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* ================= BACK BUTTON ================= */
+
+        .back-section {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #374151;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #1f2937;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 13px;
+            padding: 30px 0;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 700px) {
+
+            nav {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .topic-header,
+            .content-card,
+            .complete-card {
+                padding: 25px;
+            }
+
+            .topic-header h1 {
+                font-size: 26px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+        AI Learn
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="{% url 'learning_home' topic.course.id %}">
+            📚 Course
+        </a>
+
+        <a href="{% url 'course_list' %}">
+            Explore Courses
+        </a>
+
+        <a href="{% url 'dashboard' %}">
+            Dashboard
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= MAIN CONTAINER ================= -->
+
+<div class="container">
+
+
+    <!-- BREADCRUMB -->
+
+    <div class="breadcrumb">
+
+        AI Learn
+        &nbsp; / &nbsp;
+
+        <span>
+            {{ topic.course.title }}
+        </span>
+
+        &nbsp; / &nbsp;
+
+        {{ topic.title }}
+
+    </div>
+
+
+
+    <!-- ================= TOPIC HEADER ================= -->
+
+    <div class="topic-header">
+
+        <div class="topic-badge">
+            📖 Learning Topic
+        </div>
+
+
+        <h1>
+            {{ topic.title }}
+        </h1>
+
+
+        <p class="topic-description">
+
+            {{ topic.description }}
+
+        </p>
+
+
+        <div class="course-info">
+
+            <div class="info-box">
+
+                <strong>Course:</strong>
+                {{ topic.course.title }}
+
+            </div>
+
+
+            <div class="info-box">
+
+                <strong>Topic:</strong>
+                {{ topic.order }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= LEARNING CONTENT ================= -->
+
+    <div class="content-card">
+
+        <h2>
+            📚 Learning Notes
+        </h2>
+
+
+        <div class="content">
+
+            {% if topic.content %}
+
+                {{ topic.content }}
+
+            {% else %}
+
+                <p>
+                    Learning content for this topic
+                    will be available soon.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= COMPLETE TOPIC ================= -->
+
+    <div class="complete-card">
+
+
+        {% if progress.completed %}
+
+
+            <h2>
+                🎉 Topic Completed
+            </h2>
+
+
+            <p>
+                Great job! You have successfully
+                completed this topic.
+            </p>
+
+
+            <div class="completed-message">
+
+                ✓ Completed
+
+            </div>
+
+
+        {% else %}
+
+
+            <h2>
+                Ready to complete this topic?
+            </h2>
+
+
+            <p>
+                Mark this topic as completed after
+                finishing the learning material.
+            </p>
+
+
+            <form
+                method="POST"
+                action="{% url 'topic_complete' topic.id %}"
+            >
+
+                {% csrf_token %}
+
+
+                <button
+                    type="submit"
+                    class="complete-btn"
+                >
+
+                    ✓ Mark Topic as Completed
+
+                </button>
+
+            </form>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+
+    <!-- ================= BACK ================= -->
+
+    <div class="back-section">
+
+        <a
+            href="{% url 'learning_home' topic.course.id %}"
+            class="back-btn"
+        >
+
+            ← Back To Course
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2026 AI Learn · Intelligent Learning Platform
+
+</footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Learning Assistant | AI Learn</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            background: #ffffff;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4f46e5;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #4f46e5;
+        }
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 45px auto;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .hero-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #eef2ff;
+            border-radius: 50%;
+
+            font-size: 38px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+            color: #111827;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #6b7280;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* =========================
+           ASSISTANT CARD
+        ========================= */
+
+        .assistant-card {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+            border: 1px solid #e5e7eb;
+        }
+
+        .question-label {
+            display: block;
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #111827;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 140px;
+
+            resize: vertical;
+
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+
+            padding: 16px;
+
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+        textarea:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+        }
+
+        textarea::placeholder {
+            color: #9ca3af;
+        }
+
+        /* =========================
+           ASK BUTTON
+        ========================= */
+
+        .ask-btn {
+            margin-top: 16px;
+
+            background: #4f46e5;
+            color: white;
+
+            border: none;
+            border-radius: 10px;
+
+            padding: 13px 25px;
+
+            font-size: 15px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .ask-btn:hover {
+            background: #4338ca;
+            transform: translateY(-1px);
+        }
+
+        /* =========================
+           ANSWER SECTION
+        ========================= */
+
+        .answer-card {
+            margin-top: 30px;
+
+            background: #ffffff;
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            border: 1px solid #e5e7eb;
+
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        }
+
+        .answer-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            margin-bottom: 20px;
+        }
+
+        .answer-icon {
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #eef2ff;
+
+            border-radius: 50%;
+
+            font-size: 23px;
+        }
+
+        .answer-header h2 {
+            font-size: 21px;
+            color: #111827;
+        }
+
+        /* =========================
+           QUESTION DISPLAY
+        ========================= */
+
+        .asked-question {
+            background: #f9fafb;
+
+            border-left: 4px solid #4f46e5;
+
+            padding: 14px 16px;
+
+            border-radius: 8px;
+
+            margin-bottom: 20px;
+
+            color: #374151;
+
+            font-size: 15px;
+
+            line-height: 1.6;
+        }
+
+        .asked-question strong {
+            color: #111827;
+        }
+
+        /* =========================
+           ANSWER TEXT
+        ========================= */
+
+        .answer-content {
+            background: #fafafa;
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            color: #374151;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+
+            white-space: pre-line;
+        }
+
+        /* =========================
+           EXAMPLE QUESTIONS
+        ========================= */
+
+        .examples {
+            margin-top: 30px;
+        }
+
+        .examples h3 {
+            font-size: 18px;
+
+            margin-bottom: 15px;
+
+            color: #111827;
+        }
+
+        .example-grid {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 12px;
+        }
+
+        .example-question {
+            background: #f9fafb;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 10px;
+
+            padding: 13px 15px;
+
+            color: #374151;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .example-question:hover {
+            border-color: #4f46e5;
+
+            background: #eef2ff;
+
+            color: #4338ca;
+        }
+
+        /* =========================
+           INFO BOX
+        ========================= */
+
+        .info-box {
+            margin-top: 25px;
+
+            background: #eef2ff;
+
+            border-radius: 12px;
+
+            padding: 18px;
+
+            color: #3730a3;
+
+            line-height: 1.6;
+
+            font-size: 14px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            text-align: center;
+
+            padding: 30px 0;
+
+            color: #9ca3af;
+
+            font-size: 13px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .container {
+                width: 94%;
+                margin-top: 30px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .assistant-card {
+                padding: 22px;
+            }
+
+            .example-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <a href="{% url 'dashboard' %}" class="logo">
+        🤖 AI Learn
+    </a>
+
+    <div class="nav-links">
+
+        <a href="{% url 'course_list' %}">
+            Courses
+        </a>
+
+        <a href="{% url 'my_courses' %}">
+            My Courses
+        </a>
+
+        <a href="{% url 'dashboard' %}">
+            Dashboard
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<div class="container">
+
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <div class="hero-icon">
+            🤖
+        </div>
+
+        <h1>
+            AI Learning Assistant
+        </h1>
+
+        <p>
+            Ask questions about programming and learning.
+            Get quick explanations, definitions, important points
+            and examples to improve your understanding.
+        </p>
+
+    </div>
+
+
+    <!-- =========================
+         QUESTION CARD
+    ========================= -->
+
+    <div class="assistant-card">
+
+        <form
+            method="POST"
+            action="{% url 'ai_assistant' %}"
+        >
+
+            {% csrf_token %}
+
+
+            <label class="question-label">
+
+                What would you like to learn?
+
+            </label>
+
+
+            <textarea
+                name="question"
+                id="question"
+                placeholder="Example: What is inheritance in Java?"
+                required
+            >{{ question }}</textarea>
+
+
+            <button
+                type="submit"
+                class="ask-btn"
+            >
+
+                ✨ Ask AI
+
+            </button>
+
+        </form>
+
+
+        <!-- =========================
+             EXAMPLE QUESTIONS
+        ========================= -->
+
+        <div class="examples">
+
+            <h3>
+                💡 Try asking
+            </h3>
+
+
+            <div class="example-grid">
+
+
+                <div
+                    class="example-question"
+                    onclick="setQuestion('What is Python?')"
+                >
+                    🐍 What is Python?
+                </div>
+
+
+                <div
+                    class="example-question"
+                    onclick="setQuestion('What is a variable?')"
+                >
+                    📦 What is a variable?
+                </div>
+
+
+                <div
+                    class="example-question"
+                    onclick="setQuestion('Explain inheritance in Java')"
+                >
+                    ☕ Explain inheritance in Java
+                </div>
+
+
+                <div
+                    class="example-question"
+                    onclick="setQuestion('What is polymorphism?')"
+                >
+                    🔄 What is polymorphism?
+                </div>
+
+
+                <div
+                    class="example-question"
+                    onclick="setQuestion('What is DBMS?')"
+                >
+                    🗄️ What is DBMS?
+                </div>
+
+
+                <div
+                    class="example-question"
+                    onclick="setQuestion('What is a primary key?')"
+                >
+                    🔑 What is a primary key?
+                </div>
+
+
+                <div
+                    class="example-question"
+                    onclick="setQuestion('What is HTML?')"
+                >
+                    🌐 What is HTML?
+                </div>
+
+
+                <div
+                    class="example-question"
+                    onclick="setQuestion('What is CSS?')"
+                >
+                    🎨 What is CSS?
+                </div>
+
+
+                <div
+                    class="example-question"
+                    onclick="setQuestion('What is Django?')"
+                >
+                    🟢 What is Django?
+                </div>
+
+
+                <div
+                    class="example-question"
+                    onclick="setQuestion('Explain OOP')"
+                >
+                    💻 Explain OOP
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =========================
+         ANSWER
+    ========================= -->
+
+    {% if answer %}
+
+    <div class="answer-card">
+
+
+        <div class="answer-header">
+
+            <div class="answer-icon">
+                🤖
+            </div>
+
+            <h2>
+                AI Learning Assistant
+            </h2>
+
+        </div>
+
+
+        {% if question %}
+
+        <div class="asked-question">
+
+            <strong>
+                Your Question:
+            </strong>
+
+            {{ question }}
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="answer-content">
+
+            {{ answer }}
+
+        </div>
+
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- =========================
+         INFO
+    ========================= -->
+
+    <div class="info-box">
+
+        <strong>📚 Learning Tip:</strong>
+
+        You can ask questions about Python, Java, OOP,
+        DBMS, SQL, HTML, CSS, Django and other programming
+        concepts. Try asking for definitions, explanations
+        or examples.
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<div class="footer">
+
+    © 2026 AI Learn · AI Learning Platform
+
+</div>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+    function setQuestion(text) {
+
+        document.getElementById("question").value = text;
+
+        document.getElementById("question").focus();
+
+    }
+
+</script>
+
+
+</body>
+
+</html>
