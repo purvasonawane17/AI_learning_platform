@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Learn | Dashboard</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            height: 70px;
+            background: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            border-bottom: 1px solid #e5e7eb;
+
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .logo {
+            text-decoration: none;
+            color: #4f46e5;
+
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #374151;
+
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #4f46e5;
+        }
+
+        .logout {
+            color: #dc2626 !important;
+        }
+
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+
+            margin: 45px auto;
+        }
+
+
+        /* =========================
+           WELCOME
+        ========================= */
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            font-size: 32px;
+            color: #111827;
+
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #6b7280;
+            font-size: 16px;
+        }
+
+
+        /* =========================
+           SECTION TITLE
+        ========================= */
+
+        .section-title {
+            font-size: 22px;
+
+            margin-bottom: 20px;
+
+            color: #111827;
+        }
+
+
+        /* =========================
+           DASHBOARD GRID
+        ========================= */
+
+        .dashboard-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .card {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 16px;
+
+            padding: 25px;
+
+            min-height: 210px;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+
+            box-shadow: 0 10px 28px rgba(0,0,0,0.09);
+
+            border-color: #c7d2fe;
+        }
+
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+
+            border-radius: 12px;
+
+            background: #eef2ff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 26px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .card h3 {
+            font-size: 18px;
+
+            color: #111827;
+
+            margin-bottom: 10px;
+        }
+
+
+        .card p {
+            color: #6b7280;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            margin-bottom: 18px;
+        }
+
+
+        .card-link {
+            display: inline-block;
+
+            text-decoration: none;
+
+            color: #4f46e5;
+
+            font-weight: 600;
+
+            font-size: 14px;
+        }
+
+        .card-link:hover {
+            color: #3730a3;
+        }
+
+
+        /* =========================
+           AI ASSISTANT SPECIAL CARD
+        ========================= */
+
+        .ai-card {
+            border: 2px solid #c7d2fe;
+
+            background: linear-gradient(
+                135deg,
+                #ffffff,
+                #f5f3ff
+            );
+        }
+
+        .ai-card .card-icon {
+            background: #e0e7ff;
+        }
+
+
+        /* =========================
+           MY COURSE SECTION
+        ========================= */
+
+        .course-section {
+            margin-top: 45px;
+        }
+
+        .course-card {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 16px;
+
+            padding: 25px;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .course-card h3 {
+            font-size: 20px;
+
+            margin-bottom: 8px;
+        }
+
+        .course-card p {
+            color: #6b7280;
+
+            margin-bottom: 18px;
+        }
+
+        .course-button {
+            display: inline-block;
+
+            background: #4f46e5;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 11px 18px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+        .course-button:hover {
+            background: #4338ca;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            text-align: center;
+
+            padding: 35px 0;
+
+            color: #9ca3af;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <a
+        href="{% url 'dashboard' %}"
+        class="logo"
+    >
+        🤖 AI Learn
+    </a>
+
+
+    <div class="nav-links">
+
+        <a href="{% url 'course_list' %}">
+            Courses
+        </a>
+
+        <a href="{% url 'my_courses' %}">
+            My Courses
+        </a>
+
+        <a href="{% url 'dashboard' %}">
+            Dashboard
+        </a>
+
+        <a
+            href="/accounts/logout/"
+            class="logout"
+       >
+            Logout
+        </a>
+            
+            
+        
+            
+        
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<div class="container">
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+
+        <h1>
+            Welcome, {{ request.user.username }} 👋
+        </h1>
+
+        <p>
+            Continue your personalized learning journey
+            and improve your skills.
+        </p>
+
+    </div>
+
+
+
+    <!-- =========================
+         LEARNING DASHBOARD
+    ========================= -->
+
+    <h2 class="section-title">
+        Learning Dashboard
+    </h2>
+
+
+    <div class="dashboard-grid">
+
+
+        <!-- COURSES -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                📚
+            </div>
+
+            <h3>
+                Courses
+            </h3>
+
+            <p>
+                Explore available courses and start
+                learning new skills.
+            </p>
+
+            <a
+                href="{% url 'course_list' %}"
+                class="card-link"
+            >
+                Explore Courses →
+            </a>
+
+        </div>
+
+
+
+        <!-- MY COURSES -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                🎓
+            </div>
+
+            <h3>
+                My Courses
+            </h3>
+
+            <p>
+                View your enrolled courses and
+                continue your learning journey.
+            </p>
+
+            <a
+                href="{% url 'my_courses' %}"
+                class="card-link"
+            >
+                Go to My Courses →
+            </a>
+
+        </div>
+
+
+
+        <!-- QUIZZES -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                📝
+            </div>
+
+            <h3>
+                Quizzes
+            </h3>
+
+            <p>
+                Take quizzes and test your knowledge
+                from your enrolled courses.
+            </p>
+
+            <a
+                href="{% url 'my_courses' %}"
+                class="card-link"
+            >
+                Take Quiz →
+            </a>
+
+        </div>
+
+
+
+        <!-- PROGRESS -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                📊
+            </div>
+
+            <h3>
+                Progress
+            </h3>
+
+            <p>
+                Track your learning progress and
+                course completion.
+            </p>
+
+            <a
+                href="{% url 'analytics_dashboard' %}"
+                class="card-link"
+            >
+                View Analytics →
+            </a>
+
+        </div>
+
+
+
+        <!-- =========================
+             AI LEARNING ASSISTANT
+        ========================= -->
+
+        <div class="card ai-card">
+
+            <div class="card-icon">
+                🤖
+            </div>
+
+            <h3>
+                AI Learning Assistant
+            </h3>
+
+            <p>
+                Ask questions about Python, Java,
+                DBMS, HTML, CSS, Django, OOP and
+                programming concepts.
+            </p>
+
+            <!-- IMPORTANT -->
+            <!-- This goes directly to AI Assistant -->
+
+            <a
+                href="{% url 'ai_assistant' %}"
+                class="card-link"
+            >
+                Open AI Assistant →
+            </a>
+
+        </div>
+
+        <!-- AI RECOMMENDATIONS -->
+
+        <div class="card ai-card">
+
+            <div class="card-icon">
+        💡
+            </div>
+
+            <h3>
+                AI Recommendations
+            </h3>
+
+            <p>
+                Get personalized learning suggestions
+                based on your quiz performance and
+                topic-wise progress.
+            </p>
+
+            <a
+                href="{% url 'my_courses' %}"
+                class="card-link"
+            >
+                Get Recommendations →
+            </a>
+
+        </div>
+
+
+
+        <!-- STUDY PLANNER -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                📅
+            </div>
+
+            <h3>
+                Study Planner
+            </h3>
+
+            <p>
+                Plan your daily and weekly learning
+                activities effectively.
+            </p>
+
+            <a
+                href="{% url 'study_planner' %}"
+                class="card-link"
+            >
+                Open Planner →
+            </a>
+
+        </div>
+
+
+
+        <!-- COMMUNITY -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                👥
+            </div>
+
+            <h3>
+                Community
+            </h3>
+
+            <p>
+                Interact with other students and
+                share your learning experience.
+            </p>
+
+            <a
+                href="{% url 'community_home' %}"
+                class="card-link"
+            >
+                Join Community →
+            </a>
+
+        </div>
+
+
+
+        <!-- CERTIFICATES -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                🏆
+            </div>
+
+            <h3>
+                Certificates
+            </h3>
+
+            <p>
+                View certificates earned after
+                completing your courses.
+            </p>
+
+            <a
+                href="{% url 'certificate_home' %}"
+                class="card-link"
+            >
+                View Certificates →
+            </a>
+
+        </div>
+
+
+
+        <!-- RESUME BUILDER -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                📄
+            </div>
+
+            <h3>
+                Resume Builder
+            </h3>
+
+            <p>
+                Create a professional resume using
+                your skills and achievements.
+            </p>
+
+            <a
+                href="{% url 'resume_home' %}"
+                class="card-link"
+            >
+                Build Resume →
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         MY COURSE
+    ========================= -->
+
+    <div class="course-section">
+
+        <h2 class="section-title">
+            🎓 Continue Learning
+        </h2>
+
+
+        <div class="course-card">
+
+            <h3>
+                Python Programming
+            </h3>
+
+            <p>
+                Continue learning Python programming
+                from basics to advanced concepts.
+            </p>
+
+            <a
+                href="{% url 'my_courses' %}"
+                class="course-button"
+            >
+                Continue Learning →
+            </a>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<div class="footer">
+
+    © 2026 AI Learn · AI Learning Platform
+
+</div>
+
+
+</body>
+
+</html>

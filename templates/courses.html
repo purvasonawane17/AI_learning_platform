@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Explore Courses - AI Learn</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #374151;
+        }
+
+        .container {
+            padding: 50px 70px;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #6b7280;
+        }
+
+        .search-box {
+            margin-bottom: 35px;
+        }
+
+        .search-box input {
+            width: 350px;
+            max-width: 80%;
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+        }
+
+        .search-box button {
+            padding: 13px 20px;
+            border: none;
+            background: #4f46e5;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .courses {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .course-card {
+            width: 300px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .course-card h2 {
+            color: #4f46e5;
+        }
+
+        .course-card p {
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .info {
+            margin: 12px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 18px;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .empty {
+            width: 100%;
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 15px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+    <div class="logo">
+        AI Learn
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'my_courses' %}">
+                My Courses
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+
+    <div class="heading">
+
+        <div>
+
+            <h1>
+                Explore Courses 📚
+            </h1>
+
+            <p class="subtitle">
+                Learn new skills and improve your knowledge.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <form method="GET">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search courses..."
+                value="{{ search|default:'' }}"
+            >
+
+            <button type="submit">
+                🔍 Search
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- COURSE CARDS -->
+
+    <div class="courses">
+
+
+        {% for course in courses %}
+
+
+        <div class="course-card">
+
+            <h2>
+                {{ course.title }}
+            </h2>
+
+            <p>
+                {{ course.description }}
+            </p>
+
+            <div class="info">
+                <strong>Category:</strong>
+                {{ course.category }}
+            </div>
+
+            <div class="info">
+                <strong>Level:</strong>
+                {{ course.level }}
+            </div>
+
+            <div class="info">
+                <strong>Duration:</strong>
+                {{ course.duration }} hours
+            </div>
+
+            <a
+                href="{% url 'course_detail' course.id %}"
+                class="btn"
+            >
+                View Course →
+            </a>
+
+        </div>
+
+
+        {% empty %}
+
+
+        <div class="empty">
+
+            <h2>
+                No courses found
+            </h2>
+
+            <p>
+                Try searching for another course.
+            </p>
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

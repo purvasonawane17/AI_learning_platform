@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Performance</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fb;
+        }
+
+        .container {
+            width: 850px;
+            max-width: 90%;
+            margin: 50px auto;
+        }
+
+        h1 {
+            color: #4f46e5;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .topic {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .score {
+            margin-top: 10px;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Performance 📊</h1>
+
+    <p>{{ course.title }}</p>
+
+    {% for performance in performances %}
+
+        <div class="card">
+
+            <div class="topic">
+                {{ performance.topic }}
+            </div>
+
+            <div class="score">
+                Correct Answers:
+                {{ performance.correct_answers }}
+                /
+                {{ performance.total_questions }}
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <p>No performance data available.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'course_detail' course.id %}" class="btn">
+        Back to Course
+    </a>
+
+</div>
+
+</body>
+
+</html>

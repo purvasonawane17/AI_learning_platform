@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Learn | Certificates</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .navbar {
+            height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo {
+            color: #4f46e5;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .back {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #6b7280;
+        }
+
+        .certificate {
+            background: white;
+            border: 2px solid #c7d2fe;
+            border-radius: 18px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .certificate-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .certificate h2 {
+            color: #4f46e5;
+            margin-bottom: 12px;
+        }
+
+        .certificate p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .student {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .course {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .status {
+            display: inline-block;
+            background: #ecfdf5;
+            color: #047857;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .empty {
+            margin-top: 30px;
+            color: #6b7280;
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="{% url 'dashboard' %}" class="logo">
+            🤖 AI Learn
+        </a>
+
+        <a href="{% url 'dashboard' %}" class="back">
+            ← Dashboard
+        </a>
+
+    </nav>
+
+
+    <div class="container">
+
+        <div class="header">
+
+            <h1>🏆 My Certificates</h1>
+
+            <p>
+                View your certificates earned through
+                course completion and learning achievements.
+            </p>
+
+        </div>
+
+
+        <div class="certificate">
+
+            <div class="certificate-icon">
+                🏆
+            </div>
+
+            <h2>Certificate of Achievement</h2>
+
+            <p>
+                This certificate is awarded to
+            </p>
+
+            <div class="student">
+                {{ request.user.username }}
+            </div>
+
+            <p>
+                for successfully completing
+            </p>
+
+            <div class="course">
+                Python Programming
+            </div>
+
+            <span class="status">
+                ✓ Course Completed
+            </span>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

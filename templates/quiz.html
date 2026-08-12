@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{{ course.title }} - Quiz</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fb;
+        }
+
+        .container {
+            width: 800px;
+            max-width: 90%;
+            margin: 40px auto;
+        }
+
+        h1 {
+            color: #4f46e5;
+        }
+
+        .question-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .question {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .option {
+            display: block;
+            padding: 10px;
+            margin: 8px 0;
+            background-color: #f5f7fb;
+            border-radius: 8px;
+        }
+
+        .submit-btn {
+            padding: 13px 30px;
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>{{ course.title }} - Quiz 📝</h1>
+
+    <p>Test your knowledge and improve your skills.</p>
+
+    <form method="POST" action="{% url 'quiz' course.id %}">
+    {% csrf_token %}
+
+        {% for question in questions %}
+
+            <div class="question-card">
+
+                <div class="question">
+                    {{ forloop.counter }}. {{ question.question }}
+                </div>
+
+                <label class="option">
+                    <input type="radio"
+                           name="question_{{ question.id }}"
+                           value="{{ question.option1 }}">
+                    {{ question.option1 }}
+                </label>
+
+                <label class="option">
+                    <input type="radio"
+                           name="question_{{ question.id }}"
+                           value="{{ question.option2 }}">
+                    {{ question.option2 }}
+                </label>
+
+                <label class="option">
+                    <input type="radio"
+                           name="question_{{ question.id }}"
+                           value="{{ question.option3 }}">
+                    {{ question.option3 }}
+                </label>
+
+                <label class="option">
+                    <input type="radio"
+                           name="question_{{ question.id }}"
+                           value="{{ question.option4 }}">
+                    {{ question.option4 }}
+                </label>
+
+            </div>
+
+        {% empty %}
+
+            <p>No quiz questions available.</p>
+
+        {% endfor %}
+
+        {% if questions %}
+            <button type="submit" class="submit-btn">
+                Submit Quiz
+            </button>
+        {% endif %}
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

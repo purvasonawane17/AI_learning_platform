@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Learn | Resume Builder</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 70px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo {
+            color: #4f46e5;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .back {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #6b7280;
+        }
+
+        /* GRID */
+
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        /* FORM CARD */
+
+        .form-card,
+        .preview-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .form-card h2,
+        .preview-card h2 {
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #4f46e5;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .save-btn {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            background: #4338ca;
+        }
+
+        /* PREVIEW */
+
+        .resume-preview {
+            border: 1px solid #e5e7eb;
+            padding: 25px;
+            border-radius: 10px;
+            background: #ffffff;
+        }
+
+        .resume-name {
+            font-size: 27px;
+            color: #4f46e5;
+            margin-bottom: 8px;
+        }
+
+        .contact {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .resume-section {
+            margin-top: 20px;
+        }
+
+        .resume-section h3 {
+            color: #4f46e5;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+        }
+
+        .resume-section p {
+            color: #4b5563;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .empty-preview {
+            color: #9ca3af;
+            text-align: center;
+            padding: 30px 10px;
+            line-height: 1.6;
+        }
+
+        .success {
+            background: #ecfdf5;
+            color: #047857;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-weight: bold;
+        }
+
+        .info {
+            margin-top: 20px;
+            background: #eef2ff;
+            padding: 18px;
+            border-radius: 10px;
+            color: #3730a3;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+
+            .resume-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .header h1 {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <a
+        href="{% url 'dashboard' %}"
+        class="logo"
+    >
+        🤖 AI Learn
+    </a>
+
+    <a
+        href="{% url 'dashboard' %}"
+        class="back"
+    >
+        ← Dashboard
+    </a>
+
+</nav>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="container">
+
+
+    <div class="header">
+
+        <h1>
+            📄 Resume Builder
+        </h1>
+
+        <p>
+            Create and save your professional resume
+            using your skills, education and projects.
+        </p>
+
+    </div>
+
+
+    <div class="resume-grid">
+
+
+        <!-- ================= FORM ================= -->
+
+        <div class="form-card">
+
+            <h2>
+                ✏️ Enter Your Details
+            </h2>
+
+
+            {% if resume.updated_at %}
+
+                <div class="success">
+                    ✅ Resume saved successfully!
+                </div>
+
+            {% endif %}
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <div class="form-group">
+
+                    <label>
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        value="{{ resume.name }}"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        value="{{ resume.email }}"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="text"
+                        name="phone"
+                        value="{{ resume.phone }}"
+                        placeholder="Enter your phone number"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Education
+                    </label>
+
+                    <textarea
+                        name="education"
+                        placeholder="Example: Diploma in Computer Engineering..."
+                    >{{ resume.education }}</textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Skills
+                    </label>
+
+                    <textarea
+                        name="skills"
+                        placeholder="Python, Django, Java, HTML, CSS..."
+                    >{{ resume.skills }}</textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Projects
+                    </label>
+
+                    <textarea
+                        name="projects"
+                        placeholder="Enter your project details..."
+                    >{{ resume.projects }}</textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    💾 Save Resume
+                </button>
+
+
+            </form>
+
+
+            <div class="info">
+
+                💡 Your resume is saved to your account.
+                You can return later and update your
+                information whenever you want.
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ================= RESUME PREVIEW ================= -->
+
+        <div class="preview-card">
+
+            <h2>
+                👀 Resume Preview
+            </h2>
+
+
+            {% if resume.name %}
+
+
+                <div class="resume-preview">
+
+
+                    <h1 class="resume-name">
+                        {{ resume.name }}
+                    </h1>
+
+
+                    <div class="contact">
+
+                        {{ resume.email }}
+
+                        {% if resume.phone %}
+                            · {{ resume.phone }}
+                        {% endif %}
+
+                    </div>
+
+
+                    {% if resume.education %}
+
+                        <div class="resume-section">
+
+                            <h3>
+                                🎓 Education
+                            </h3>
+
+                            <p>
+                                {{ resume.education }}
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    {% if resume.skills %}
+
+                        <div class="resume-section">
+
+                            <h3>
+                                💡 Skills
+                            </h3>
+
+                            <p>
+                                {{ resume.skills }}
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    {% if resume.projects %}
+
+                        <div class="resume-section">
+
+                            <h3>
+                                💻 Projects
+                            </h3>
+
+                            <p>
+                                {{ resume.projects }}
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+
+                </div>
+
+
+            {% else %}
+
+
+                <div class="empty-preview">
+
+                    📄 Your resume preview will appear here
+                    after you enter your details and save
+                    your resume.
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
