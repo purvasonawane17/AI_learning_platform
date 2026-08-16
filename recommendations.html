@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>AI Recommendations | AI Learn</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        .navbar {
+            background: #ffffff;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            margin-left: 25px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1100px;
+            margin: 45px auto;
+        }
+
+        .hero {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            margin-bottom: 30px;
+        }
+
+        .hero-icon {
+            font-size: 45px;
+        }
+
+        .hero h1 {
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #666;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+        }
+
+        .recommendation-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 18px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .topic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .topic-header h2 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .score {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .progress-box {
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            margin: 18px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        .weak {
+            background: #ef4444;
+        }
+
+        .medium {
+            background: #f59e0b;
+        }
+
+        .strong {
+            background: #22c55e;
+        }
+
+        .message {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .weak-badge {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .medium-badge {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .strong-badge {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: #111827;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        🤖 AI Learn
+    </div>
+
+    <div class="nav-links">
+
+        <a href="{% url 'dashboard' %}">
+            Dashboard
+        </a>
+
+        <a href="{% url 'my_courses' %}">
+            My Courses
+        </a>
+
+        <a href="{% url 'course_list' %}">
+            Courses
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <div class="hero">
+
+        <div class="hero-icon">
+            🤖
+        </div>
+
+        <h1>
+            AI Learning Recommendations
+        </h1>
+
+        <p>
+            Personalized recommendations based on your quiz
+            performance.
+        </p>
+
+        <h3>
+            {{ course.title }}
+        </h3>
+
+    </div>
+
+
+    {% if recommendations %}
+
+        {% for item in recommendations %}
+
+            <div class="recommendation-card">
+
+                <div class="topic-header">
+
+                    <h2>
+                        📚 {{ item.topic.title }}
+                    </h2>
+
+                    <div class="score">
+                        {{ item.correct }}/{{ item.total }}
+                        ({{ item.percentage }}%)
+                    </div>
+
+                </div>
+
+
+                <div class="progress-box">
+
+                    <div
+                        class="progress {{ item.level }}"
+                        style="width: {{ item.percentage }}%;">
+                    </div>
+
+                </div>
+
+
+                {% if item.level == "weak" %}
+
+                    <span class="badge weak-badge">
+                        ⚠ Needs Improvement
+                    </span>
+
+                {% elif item.level == "medium" %}
+
+                    <span class="badge medium-badge">
+                        📖 Practice More
+                    </span>
+
+                {% else %}
+
+                    <span class="badge strong-badge">
+                        ⭐ Strong Topic
+                    </span>
+
+                {% endif %}
+
+
+                <p class="message">
+                    {{ item.message }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>
+                📊 No recommendations yet
+            </h2>
+
+            <p>
+                Complete a course quiz first. Your performance
+                will be analyzed and personalized recommendations
+                will appear here.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <a
+        href="{% url 'my_courses' %}"
+        class="back-btn"
+    >
+        ← Back To My Courses
+    </a>
+
+</div>
+
+</body>
+</html>
